@@ -1,0 +1,37 @@
+name: collect-and-deploy
+on:
+  schedule:
+    - cron: "0 16 * * 0"  # 매주 월요일 01:00 KST (GenRank 주간 측정 완료 후)
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: GenRank API 수집 (키는 Secrets에서만)
+        env:
+          GENRANK_API_KEY: ${{ secrets.GENRANK_API_KEY }}
+        run: python3 scripts/collect.py
+      - name: 공개 파일만 추리기 (스크립트·문서·미리보기 제외)
+        run: |
+          mkdir -p _site/data
+          cp index.html _site/
+          cp data/sample.json _site/data/
+          if [ -f data/latest.json ]; then cp data/latest.json _site/data/; fi
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+    steps:
+      - uses: actions/deploy-pages@v4
