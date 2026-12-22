@@ -20,11 +20,7 @@ jobs:
           GENRANK_API_KEY: ${{ secrets.GENRANK_API_KEY }}
         run: python3 scripts/collect.py
       - name: 공개 파일만 추리기 (스크립트·문서·미리보기 제외)
-        run: |
-          mkdir -p _site/data
-          cp index.html og.png _site/
-          cp data/sample.json _site/data/
-          if [ -f data/latest.json ]; then cp data/latest.json _site/data/; fi
+        run: python3 scripts/build_site.py
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
@@ -33,5 +29,6 @@ jobs:
     runs-on: ubuntu-latest
     environment:
       name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/deploy-pages@v4
