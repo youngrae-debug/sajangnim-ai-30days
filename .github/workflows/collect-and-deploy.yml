@@ -22,7 +22,7 @@ jobs:
       - name: 공개 파일만 추리기 (스크립트·문서·미리보기 제외)
         run: |
           mkdir -p _site/data
-          cp index.html _site/
+          cp index.html og.png _site/
           cp data/sample.json _site/data/
           if [ -f data/latest.json ]; then cp data/latest.json _site/data/; fi
       - uses: actions/upload-pages-artifact@v3
