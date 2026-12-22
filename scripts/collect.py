@@ -7,7 +7,7 @@
 실행표(체크리스트/제목)는 GenRank 측정값이 아니라, 질문·출처에서 만든 우리 제안이다.
 API 문서: https://www.genrank.com/data/api (base https://www.genrank.com/api/v2)
 """
-import json, os, sys, time, urllib.request, urllib.parse, urllib.error
+import datetime, json, os, sys, time, urllib.request, urllib.parse, urllib.error
 from pathlib import Path
 
 BASE = "https://www.genrank.com/api/v2"
@@ -78,10 +78,17 @@ def make_titles(region, industry, question_text):
             f"{region} {industry} 고를 때 먼저 볼 것",
             f"{region} {industry}, 상담 전 알아둘 것"]
 
-def build_combo(industry, category_key, region_name, question_text, sources):
+def build_combo(industry, category_key, region_name, question_text, sources,
+                region_slug="", week_start="", source_window=None):
     fallback = f"{region_name} {industry} 추천"
+    # GenRank 원본 페이지: 지역 조합은 /c/{key}/r/{region_slug}, 전국은 /c/{key}
+    genrank_url = f"https://www.genrank.com/ko-kr/c/{category_key}"
+    if region_slug:
+        genrank_url += f"/r/{region_slug}"
     return {
         "industry": industry, "category_key": category_key, "region": region_name,
+        "region_slug": region_slug, "genrank_url": genrank_url,
+        "week_start": week_start, "source_window": source_window or {},
         "questions": [{"text": question_text}] if question_text else [],
         "sources": sources,
         "checklist": make_checklist(region_name, industry, question_text or fallback, sources),
@@ -129,24 +136,33 @@ def collect(key):
     for t in resolve_targets(key, regions):
         graph = get(f"/categories/{t['category_key']}/graph", key)
         sources = source_shares(graph)
+        window = graph.get("window") or {}
         pairs = [r for r in regions
                  for leaf in (r.get("leaves") or [])
                  if leaf.get("key") == t["category_key"] and leaf.get("published")]
         if not pairs:
-            combos.append(build_combo(t["industry"], t["category_key"], "전국", "", sources))
+            combos.append(build_combo(t["industry"], t["category_key"], "전국", "", sources,
+                                      source_window=window))
             continue
         for r in pairs[:MAX_REGIONS]:
             slug = f"{t['category_key']}--{r.get('slug')}"
             try:
                 res = get(f"/questions/{urllib.parse.quote(slug)}/results", key, region_id=r.get("id"))
                 qtext = (res.get("question") or {}).get("text") or ""
+                week_start = res.get("week_start") or ""
             except urllib.error.HTTPError as e:
                 print(f"지역 질문 건너뜀 {slug}: HTTP {e.code}")
                 continue
             combos.append(build_combo(t["industry"], t["category_key"],
-                                      r.get("name_ko") or r.get("slug") or "지역", qtext, sources))
+                                      r.get("name_ko") or r.get("slug") or "지역", qtext, sources,
+                                      region_slug=r.get("slug") or "", week_start=week_start,
+                                      source_window=window))
+    weeks = sorted({c["week_start"] for c in combos if c.get("week_start")})
+    kst = datetime.timezone(datetime.timedelta(hours=9))
     return {"meta": {"sample": False, "source": "출처: GenRank.com",
-                     "note": "질문은 지역별, 출처 비중은 업종 전체(전국) 기준 GenRank 측정값. 체크리스트·제목은 그로부터 만든 제안"},
+                     "week_start": weeks[-1] if weeks else "",
+                     "collected_on": datetime.datetime.now(kst).date().isoformat(),
+                     "note": "질문은 지역별, 출처 비중은 업종 전체(전국) 최근 4주 기준 GenRank 측정값. 체크리스트·제목은 그로부터 만든 제안"},
             "combos": combos}
 
 def main():
