@@ -7,29 +7,44 @@
 <meta property="og:url" content="https://youngrae-debug.github.io/sajangnim-ai-30days/">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"사장님 AI 노출 30일 실행표","applicationCategory":"BusinessApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"}}</script>
 <style>
-:root{--ink:#17202a;--muted:#5b6b7a;--line:#dfe6ec;--accent:#0f766e;--bg:#f7f9fa;--card:#fff}
-*{box-sizing:border-box}body{margin:0;font-family:-apple-system,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;color:var(--ink);background:var(--bg)}
-.wrap{max-width:880px;margin:0 auto;padding:28px 18px 60px}
-h1{font-size:30px;margin:0 0 6px}.sub{color:var(--muted);margin:0 0 22px;line-height:1.55}
-.pick{display:flex;gap:10px;flex-wrap:wrap;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
-label{font-size:13px;color:var(--muted);display:block;margin-bottom:6px}
-select{font-size:16px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;min-width:180px}
-button{font-size:16px;padding:10px 18px;border:0;border-radius:10px;background:var(--accent);color:#fff;cursor:pointer;align-self:flex-end}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-top:16px}
-h2{font-size:19px;margin:0 0 12px}ol,ul{margin:0;padding-left:20px;line-height:1.9}
-.bar{height:10px;background:#e8eef2;border-radius:6px;overflow:hidden}.bar i{display:block;height:100%;background:var(--accent)}
-.src-row{display:grid;grid-template-columns:150px 1fr 48px;gap:10px;align-items:center;margin:8px 0;font-size:14px}
+:root{--ink:#1a1714;--muted:#6b6259;--line:#ddd3c4;--stamp:#c1271b;--bg:#f6f1e7;--paper:#fffdf7}
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;color:var(--ink);background:var(--bg);background-image:radial-gradient(#e7dcc8 1px,transparent 1px);background-size:22px 22px}
+.wrap{max-width:880px;margin:0 auto;padding:34px 18px 60px}
+.mast{display:flex;gap:18px;align-items:flex-start;border-bottom:3px solid var(--ink);padding-bottom:18px}
+.big30{font-size:84px;line-height:.9;font-weight:900;letter-spacing:-4px}
+.big30 small{display:block;font-size:15px;letter-spacing:2px;color:var(--stamp);margin-top:6px}
+h1{font-size:34px;line-height:1.15;margin:2px 0 8px;letter-spacing:-1px}
+.sub{color:var(--muted);margin:0;line-height:1.6}
+.stamp{margin-left:auto;flex:none;border:2.5px solid var(--stamp);color:var(--stamp);font-weight:800;padding:7px 10px;transform:rotate(4deg);border-radius:4px;font-size:13px;text-align:center;line-height:1.35}
+.example{margin:18px 0 0;background:var(--ink);color:#fff8ec;border-radius:16px 16px 16px 4px;padding:16px 18px;font-size:19px;line-height:1.5}
+.example b{color:#ffb3ab}.example span{display:block;font-size:13px;color:#cfc6b8;margin-top:5px}
+.pick{display:flex;gap:10px;flex-wrap:wrap;background:var(--paper);border:1.5px solid var(--ink);border-radius:6px;padding:16px;margin-top:16px;box-shadow:4px 4px 0 var(--ink)}
+label{font-size:13px;color:var(--muted);display:block;margin-bottom:6px;font-weight:700}
+select{font-size:16px;padding:10px 12px;border:1.5px solid var(--ink);border-radius:6px;background:#fff;min-width:180px}
+button{font-size:16px;padding:11px 18px;border:0;border-radius:6px;background:var(--stamp);color:#fff;cursor:pointer;align-self:flex-end;font-weight:800}
+.card{background:var(--paper);border:1.5px solid var(--ink);border-radius:6px;padding:20px;margin-top:18px}
+.card.q{background:#fff;border-radius:18px 18px 18px 4px}
+.card.q li{background:#f1eadc;border-radius:14px 14px 14px 3px;padding:10px 14px;margin:9px 0;list-style:none}
+.card.q ol{padding:0}
+.card.receipt{border-style:dashed;background:#fffef9;font-variant-numeric:tabular-nums}
+.card.sheet{background:repeating-linear-gradient(#fffdf7,#fffdf7 43px,#efe6d4 44px);border-top:8px solid var(--stamp)}
+h2{font-size:20px;margin:0 0 12px;letter-spacing:-.5px}ol,ul{margin:0;padding-left:20px;line-height:1.85}
+.bar{height:12px;background:#ece2cf;border-radius:2px;overflow:hidden}.bar i{display:block;height:100%;background:var(--ink)}
+.src-row{display:grid;grid-template-columns:150px 1fr 48px;gap:10px;align-items:center;margin:10px 0;font-size:14px;border-bottom:1px dotted var(--line);padding-bottom:8px}
 .check{list-style:none;padding:0}.check li{padding:9px 0;border-bottom:1px solid var(--line)}
-.wk{display:inline-block;background:#e6f4f1;color:var(--accent);font-weight:700;border-radius:8px;padding:2px 8px;font-size:12px;margin-right:8px}
+.wk{display:inline-block;background:var(--ink);color:#fff8ec;font-weight:800;border-radius:3px;padding:2px 8px;font-size:12px;margin-right:8px}
 .foot{color:var(--muted);font-size:13px;margin-top:22px;line-height:1.7}
-.sample{display:inline-block;background:#fef3c7;color:#92400e;border-radius:8px;padding:2px 8px;font-size:12px;font-weight:700}
-.share{margin-top:14px;background:#17202a}.ghost{background:#fff;color:var(--ink);border:1px solid var(--line);margin-left:8px}
-.copy{font-size:13px;padding:5px 10px;margin-left:8px;background:#e6f4f1;color:var(--accent)}
-.progress{height:10px;background:#e8eef2;border-radius:6px;overflow:hidden;margin:8px 0 4px}.progress i{display:block;height:100%;background:var(--accent);transition:width .2s}
-@media print{.pick,.share,.ghost,.copy{display:none}body{background:#fff}.card{break-inside:avoid}}
+.sample{display:inline-block;border:1.5px solid var(--stamp);color:var(--stamp);border-radius:3px;padding:1px 7px;font-size:12px;font-weight:800;transform:rotate(-2deg)}
+.share{margin-top:14px;background:var(--ink)}.ghost{background:#fff;color:var(--ink);border:1.5px solid var(--ink);margin-left:8px}
+.copy{font-size:13px;padding:5px 10px;margin-left:8px;background:#f1eadc;color:var(--ink)}
+.progress{height:12px;background:#ece2cf;border-radius:2px;overflow:hidden;margin:8px 0 4px}.progress i{display:block;height:100%;background:var(--stamp);transition:width .2s}
+@media(max-width:640px){.big30{font-size:58px}h1{font-size:26px}.stamp{display:none}.src-row{grid-template-columns:104px 1fr 44px}}
+@media print{.pick,.share,.ghost,.copy,.example{display:none}body{background:#fff}.card{break-inside:avoid;box-shadow:none}}
 </style></head><body><div class="wrap">
-<h1>사장님 AI 노출 30일 실행표</h1>
-<p class="sub">업종과 지역을 고르면, 그 지역 사람들이 AI에게 묻는 질문과 AI가 인용하는 출처를 모아<br>이번 주에 할 일 체크리스트로 바꿔드려요. 브랜드 이름은 넣지 않아요.</p>
+<div class="mast"><div class="big30">30<small>DAYS</small></div><div><h1>사장님 AI 노출<br>30일 실행표</h1>
+<p class="sub">업종과 지역을 고르면, 그 지역 사람들이 AI에게 묻는 질문과 AI가 인용하는 출처를 모아 이번 주에 할 일로 바꿔드려요. 브랜드 이름은 넣지 않아요.</p></div>
+<div class="stamp">오늘부터<br><span id="today"></span></div></div>
+<div class="example">“<b>강남구에서 임플란트 잘하는 치과</b> 어디야?”<span>손님이 AI에게 이렇게 물을 때, 우리 가게가 답에 나오게 만드는 30일이에요.</span></div>
 <div class="pick">
 <div><label for="industry">업종</label><select id="industry"></select></div>
 <div><label for="region">지역</label><select id="region"></select></div>
@@ -53,12 +68,12 @@ function render(){
  const c=DATA.combos.find(x=>x.industry===industry.value&&x.region===region.value);
  if(!c){result.innerHTML='<div class="card">이 조합은 아직 수집 전이에요.</div>';return;}
  result.innerHTML=`
- <div class="card"><h2>${esc(c.region)} ${esc(c.industry)} — 사람들이 AI에게 묻는 질문 ${DATA.meta.sample?'<span class="sample">샘플</span>':''}</h2>
+ <div class="card q"><h2>${esc(c.region)} ${esc(c.industry)} — 사람들이 AI에게 묻는 질문 ${DATA.meta.sample?'<span class="sample">샘플</span>':''}</h2>
  <ol>${(c.questions||[]).map(q=>`<li>${esc(q.text)}${q.answers?` <span class="wk">답변 ${q.answers}건에서</span>`:''}</li>`).join('')}</ol></div>
- <div class="card"><h2>AI가 인용하는 출처</h2>
+ <div class="card receipt"><h2>AI가 인용하는 출처 — 영수증처럼 확인하세요</h2>
  ${(c.sources||[]).map(s=>`<div class="src-row"><span>${esc(s.type)}</span><span class="bar"><i style="width:${s.share}%"></i></span><b>${s.share}%</b></div>`).join('')}</div>
  ${Array.isArray(c.leader_traits)&&c.leader_traits.length?`<div class="card"><h2>상위 업체들의 공통점</h2><ul>${c.leader_traits.map(t=>`<li>${esc(t)}</li>`).join('')}</ul></div>`:''}
- <div class="card"><h2>30일 실행표 — 이번 주 할 일부터</h2>
+ <div class="card sheet"><h2>30일 실행표 — 이번 주 할 일부터</h2>
  <div class="progress"><i id="bar" style="width:0%"></i></div><p class="sub" id="prog" style="margin:0 0 8px"></p>
  <ul class="check">${(c.checklist||[]).map((t,i)=>`<li><span class="wk">${t.week}주차</span><label style="display:inline;font-size:15px;color:var(--ink)"><input type="checkbox" data-i="${i}" onchange="toggleDone(this)"> ${esc(t.task)}</label></li>`).join('')}</ul>
  <button class="share" onclick="shareCard()">결과 카드 공유하기</button><button class="ghost" onclick="window.print()">인쇄·PDF 저장</button></div>
@@ -81,5 +96,6 @@ function shareCard(){
  if(navigator.share){navigator.share({title:document.title,text,url:location.href});}
  else{navigator.clipboard.writeText(text+' '+location.href);alert('공유 문구를 복사했어요.');}
 }
+document.getElementById('today').textContent=new Date().toLocaleDateString('ko-KR',{month:'long',day:'numeric'});
 document.getElementById('go').onclick=render;
 </script></body></html>
