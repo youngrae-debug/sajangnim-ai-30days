@@ -12,8 +12,12 @@ from pathlib import Path
 
 BASE = "https://www.genrank.com/api/v2"
 ROOT = Path(__file__).resolve().parent.parent
-TARGETS = [{"industry": "치과", "category_key": "services-health-dental"}]
-MAX_REGIONS = 12
+# 업종 후보는 검색어로만 두고, 카테고리 키는 API 응답(/categories?q= 검색 결과 +
+# /regions 공개 목록)으로 확인해 고른다. 키를 추측해 적지 않는다.
+TARGET_TERMS = [("치과", ["치과"]), ("피부과", ["피부과"]),
+                ("미용실", ["미용실", "헤어살롱"]), ("학원", ["학원"]),
+                ("동물병원", ["동물병원"])]
+MAX_REGIONS = 6  # 업종당 지역 수 (호출 한도: 일 100회 안에서)
 REQUEST_GAP_SEC = 6.5
 _last_call = 0.0
 
@@ -31,13 +35,16 @@ def get(path, key, **params):
 
 TYPE_KO = {"directory": "지도·플레이스", "blog": "블로그·카페", "news": "뉴스·전문지",
            "official": "공식 홈페이지", "review": "후기 플랫폼", "shopping": "쇼핑",
-           "video": "영상", "social": "소셜", "other": "기타"}
+           "video": "영상", "social": "소셜", "portal": "포털", "media": "언론·미디어",
+           "community": "커뮤니티", "forum": "커뮤니티", "wiki": "위키",
+           "government": "공공기관", "education": "교육기관", "marketplace": "쇼핑몰",
+           "booking": "예약 플랫폼", "map": "지도·플레이스", "other": "기타"}
 
 def source_shares(graph):
     by_type, total = {}, 0
     for d in (graph.get("sources") or {}).get("domains") or []:
         n = int(d.get("answers") or 0)
-        t = TYPE_KO.get(d.get("type"), d.get("type") or "기타")
+        t = TYPE_KO.get(d.get("type"), "기타")  # 모르는 영어 타입은 화면에 그대로 내지 않는다
         by_type[t] = by_type.get(t, 0) + n
         total += n
     if not total:
@@ -81,10 +88,45 @@ def build_combo(industry, category_key, region_name, question_text, sources):
         "title_templates": make_titles(region_name, industry, question_text or fallback),
     }
 
+def resolve_targets(key, regions):
+    """검색어로 카테고리를 찾고, 지역 공개 목록에 있는 키만 확정한다."""
+    published = {leaf.get("key") for r in regions for leaf in (r.get("leaves") or [])
+                 if leaf.get("published")}
+    targets, used = [], set()
+    for label, terms in TARGET_TERMS:
+        best = None
+        for term in terms:
+            cats = get("/categories", key, q=term, limit=50).get("categories") or []
+            for c in cats:
+                if c.get("key") not in published or c.get("key") in used:
+                    continue
+                if not (c.get("regional_questions") or 0):
+                    continue
+                kind = (c.get("match") or {}).get("kind")
+                score = {"exact": 30, "name": 20, "question": 0}.get(kind, 0)
+                if c.get("name_ko") == label:
+                    score += 50
+                elif term in (c.get("name_ko") or ""):
+                    score += 10
+                score += min(c.get("regional_questions") or 0, 20)
+                if best is None or score > best[0]:
+                    best = (score, c)
+            if best:
+                break
+        if not best:
+            print(f"업종 건너뜀 {label}: 지역 공개 카테고리를 API에서 찾지 못함")
+            continue
+        c = best[1]
+        used.add(c["key"])
+        industry = c.get("name_ko") or label
+        print(f"업종 확정: {industry} -> {c['key']} (지역 질문 {c.get('regional_questions')}개)")
+        targets.append({"industry": industry, "category_key": c["key"]})
+    return targets
+
 def collect(key):
     regions = (get("/regions", key).get("regions") or [])
     combos = []
-    for t in TARGETS:
+    for t in resolve_targets(key, regions):
         graph = get(f"/categories/{t['category_key']}/graph", key)
         sources = source_shares(graph)
         pairs = [r for r in regions
@@ -104,7 +146,7 @@ def collect(key):
             combos.append(build_combo(t["industry"], t["category_key"],
                                       r.get("name_ko") or r.get("slug") or "지역", qtext, sources))
     return {"meta": {"sample": False, "source": "출처: GenRank.com",
-                     "note": "질문·출처 비중은 GenRank 측정값, 체크리스트·제목은 그로부터 만든 제안"},
+                     "note": "질문은 지역별, 출처 비중은 업종 전체(전국) 기준 GenRank 측정값. 체크리스트·제목은 그로부터 만든 제안"},
             "combos": combos}
 
 def main():

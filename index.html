@@ -44,7 +44,7 @@ h2{font-size:20px;margin:0 0 12px;letter-spacing:-.5px}ol,ul{margin:0;padding-le
 <div class="mast"><div class="big30">30<small>DAYS</small></div><div><h1>사장님 AI 노출<br>30일 실행표</h1>
 <p class="sub">업종과 지역을 고르면, 그 지역 사람들이 AI에게 묻는 질문과 AI가 인용하는 출처를 모아 이번 주에 할 일로 바꿔드려요. 브랜드 이름은 넣지 않아요.</p></div>
 <div class="stamp">오늘부터<br><span id="today"></span></div></div>
-<div class="example">“<b>강남구에서 임플란트 잘하는 치과</b> 어디야?”<span>손님이 AI에게 이렇게 물을 때, 우리 가게가 답에 나오게 만드는 30일이에요.</span></div>
+<div class="example">“<b id="example-q">부산 치과 추천해 줘</b>”<span>손님이 AI에게 이렇게 물을 때, 우리 가게가 답에 나오게 만드는 30일이에요.</span></div>
 <div class="pick">
 <div><label for="industry">업종</label><select id="industry"></select></div>
 <div><label for="region">지역</label><select id="region"></select></div>
@@ -58,12 +58,19 @@ let DATA=null;
 const esc=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 async function loadData(){for(const u of ['data/latest.json','data/sample.json']){try{const r=await fetch(u);if(!r.ok)continue;const d=await r.json();if(d&&Array.isArray(d.combos)&&d.combos.length)return d;}catch(e){}}throw new Error('no data');}
 loadData().then(d=>{DATA=d;
- const inds=[...new Set(d.combos.map(c=>c.industry))], regs=[...new Set(d.combos.map(c=>c.region))];
+ const inds=[...new Set(d.combos.map(c=>c.industry))];
  industry.innerHTML=inds.map(i=>`<option>${i}</option>`).join('');
- region.innerHTML=regs.map(i=>`<option>${i}</option>`).join('');
+ updateRegions();
+ const ex=d.combos.find(c=>(c.questions||[])[0]?.text);
+ if(ex)document.getElementById('example-q').textContent=ex.questions[0].text;
  document.getElementById('src').textContent=d.meta.source+(d.meta.sample?' · 샘플 데이터로 만든 검증용 화면이에요.':'');
  render();
 }).catch(()=>{result.innerHTML='<div class="card">데이터를 불러오지 못했어요. 잠시 뒤 새로고침해 주세요.</div>';});
+function updateRegions(){
+ const regs=[...new Set(DATA.combos.filter(c=>c.industry===industry.value).map(c=>c.region))];
+ region.innerHTML=regs.map(i=>`<option>${i}</option>`).join('');
+}
+const TYPE_KO={portal:'포털',media:'언론·미디어',directory:'지도·플레이스',blog:'블로그·카페',news:'뉴스·전문지',official:'공식 홈페이지',review:'후기 플랫폼',shopping:'쇼핑',video:'영상',social:'소셜',community:'커뮤니티',other:'기타'};
 function render(){
  const c=DATA.combos.find(x=>x.industry===industry.value&&x.region===region.value);
  if(!c){result.innerHTML='<div class="card">이 조합은 아직 수집 전이에요.</div>';return;}
@@ -71,7 +78,8 @@ function render(){
  <div class="card q"><h2>${esc(c.region)} ${esc(c.industry)} — 사람들이 AI에게 묻는 질문 ${DATA.meta.sample?'<span class="sample">샘플</span>':''}</h2>
  <ol>${(c.questions||[]).map(q=>`<li>${esc(q.text)}${q.answers?` <span class="wk">답변 ${q.answers}건에서</span>`:''}</li>`).join('')}</ol></div>
  <div class="card receipt"><h2>AI가 인용하는 출처 — 영수증처럼 확인하세요</h2>
- ${(c.sources||[]).map(s=>`<div class="src-row"><span>${esc(s.type)}</span><span class="bar"><i style="width:${s.share}%"></i></span><b>${s.share}%</b></div>`).join('')}</div>
+ <p class="sub" style="margin:0 0 6px">출처 비율은 ${esc(c.region)}만이 아니라 ${esc(c.industry)} 업종 전체(전국) 기준이에요.</p>
+ ${(c.sources||[]).map(s=>`<div class="src-row"><span>${esc(TYPE_KO[s.type]||s.type)}</span><span class="bar"><i style="width:${s.share}%"></i></span><b>${s.share}%</b></div>`).join('')}</div>
  ${Array.isArray(c.leader_traits)&&c.leader_traits.length?`<div class="card"><h2>상위 업체들의 공통점</h2><ul>${c.leader_traits.map(t=>`<li>${esc(t)}</li>`).join('')}</ul></div>`:''}
  <div class="card sheet"><h2>30일 실행표 — 이번 주 할 일부터</h2>
  <div class="progress"><i id="bar" style="width:0%"></i></div><p class="sub" id="prog" style="margin:0 0 8px"></p>
@@ -98,4 +106,6 @@ function shareCard(){
 }
 document.getElementById('today').textContent=new Date().toLocaleDateString('ko-KR',{month:'long',day:'numeric'});
 document.getElementById('go').onclick=render;
+industry.onchange=()=>{updateRegions();render();};
+region.onchange=render;
 </script></body></html>
