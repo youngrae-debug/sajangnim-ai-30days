@@ -46,13 +46,23 @@ def source_shares(graph):
     return sorted(rows, key=lambda x: -x["share"])[:6]
 
 def make_checklist(region, industry, question_text, sources):
-    top_src = sources[0]["type"] if sources else "소개글"
+    # 30일 실행표답게 주 3개씩 12개. 출처 순위를 실행 순서로 바꾼다.
+    src = [s["type"] for s in sources] or ["소개글"]
+    def nth(i):
+        return src[min(i, len(src) - 1)]
     return [
         {"week": 1, "task": f"소개글 제목을 고객 질문 문장으로 교체: {question_text}"},
-        {"week": 1, "task": f"{region} {industry} 기본 정보(진료시간·위치·가격 안내) 빈칸 채우기"},
-        {"week": 2, "task": f"AI가 가장 많이 인용한 출처 유형({top_src})에 같은 질문 표현으로 글 1개 발행"},
+        {"week": 1, "task": f"{region} {industry} 기본 정보(운영시간·위치·가격 안내) 빈칸 채우기"},
+        {"week": 1, "task": f"가장 많이 인용된 출처({nth(0)})에서 우리 가게 정보가 맞는지 확인"},
+        {"week": 2, "task": f"{nth(0)}에 같은 질문 표현을 쓴 글 1개 발행"},
+        {"week": 2, "task": f"두 번째 출처({nth(1)})의 소개 문구에 지역명·업종명 넣기"},
+        {"week": 2, "task": "가격·운영시간을 글 안에 숫자로 명시하기"},
         {"week": 3, "task": "후기 요청 문구에 지역명과 업종명을 자연스럽게 포함"},
+        {"week": 3, "task": f"세 번째 출처({nth(2)})에 질문에 답하는 글 1개 추가"},
+        {"week": 3, "task": "자주 묻는 질문 3개를 질문 문장 그대로 제목으로 정리"},
         {"week": 4, "task": "같은 질문으로 AI 답변 재확인하고 변화 기록"},
+        {"week": 4, "task": "인용 출처 순위가 바뀌었는지 확인하고 다음 달 순서 정하기"},
+        {"week": 4, "task": "효과 있던 글 1개를 골라 같은 형식으로 1개 더 쓰기"},
     ]
 
 def make_titles(region, industry, question_text):
