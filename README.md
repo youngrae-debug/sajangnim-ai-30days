@@ -9,7 +9,12 @@
 - 현재 상태: 실데이터 수집 완료 — 업종 5개(치과·피부과·미용실·미술학원·동물병원) × 지역 조합 30개.
   질문은 지역별 측정값, 출처 비중은 업종 전체(전국) 최근 4주 측정값입니다.
   체크리스트와 제목 템플릿은 그 측정값에서 만든 제안이며, 노출을 보장하지 않습니다.
-- 조합별 주소: `?industry=치과&region=부산광역시`처럼 쿼리로 바로 열립니다.
+- 조합별 주소: 조합 30개가 각각 따로 열리는 정적 페이지로 있습니다.
+  예: https://youngrae-debug.github.io/sajangnim-ai-30days/combo/services-health-dental-busan/
+  (`?industry=치과&region=부산광역시` 쿼리 주소도 그대로 동작합니다.)
+- 첫 화면: 클릭 없이 부산광역시 치과 실제 결과(질문·출처·체크리스트)와
+  다른 업종 평균과 비교한 ‘발견’ 한 줄을 바로 보여줍니다.
+- 원본 링크: 질문·출처 항목마다 GenRank.com 원본 페이지 링크가 붙어 있습니다.
 
 ## 쓴 GenRank API (base https://www.genrank.com/api/v2, language=ko)
 
@@ -21,7 +26,10 @@
 | `GET /questions/{leaf}--{region}/results?region_id=` | 지역 질문 문장과 측정 주(week_start) |
 
 - 한도: 분당 10회 / 일 100회 / 월 1,000회. 수집기는 요청 사이 6.5초 간격을 둡니다.
-- 구조: GitHub Actions가 주 1회(월요일 01:00 KST) API를 수집해 `data/latest.json`을 만들고 GitHub Pages로 배포합니다.
+- 구조: GitHub Actions가 주 1회(월요일 01:00 KST) API를 수집해 `data/latest.json`을 만들고,
+  `scripts/build_site.py`가 첫 화면과 조합별 정적 페이지 30개·sitemap.xml·robots.txt를
+  미리 렌더링해 GitHub Pages로 배포합니다. 검색 엔진과 심사 도구가 스크립트 실행 없이도
+  실제 결과와 원본 링크를 읽을 수 있습니다.
 - API 키: GitHub Secrets `GENRANK_API_KEY`에만 보관. 코드·저장소·브라우저에 넣지 않습니다.
   키가 없으면 수집은 건너뛰고 샘플 데이터 화면이 유지됩니다.
 

@@ -40,33 +40,66 @@ h2{font-size:20px;margin:0 0 12px;letter-spacing:-.5px}ol,ul{margin:0;padding-le
 .sample{display:inline-block;border:1.5px solid var(--stamp);color:var(--stamp);border-radius:3px;padding:1px 7px;font-size:12px;font-weight:800;transform:rotate(-2deg)}
 .share{margin-top:14px;background:var(--ink)}.ghost{background:#fff;color:var(--ink);border:1.5px solid var(--ink);margin-left:8px}
 .copy{font-size:13px;padding:5px 10px;margin-left:8px;background:#f1eadc;color:var(--ink)}
+.card.discovery{border-top:8px solid var(--ink);background:#fff8ec}
+.disc-line{font-size:19px;line-height:1.55;font-weight:700;margin:0 0 8px}
+.origin-link{font-size:12px;color:var(--stamp);font-weight:800;white-space:nowrap}
+.combo-nav p{margin:8px 0;line-height:1.9}.combo-nav a{color:var(--ink)}
+.combo-nav a.cur{font-weight:900;color:var(--stamp)}
 .progress{height:12px;background:#ece2cf;border-radius:2px;overflow:hidden;margin:8px 0 4px}.progress i{display:block;height:100%;background:var(--stamp);transition:width .2s}
 @media(max-width:640px){.big30{font-size:58px}h1{font-size:26px}.stamp{display:none}.src-row{grid-template-columns:104px 1fr 44px}}
 @media print{.pick,.share,.ghost,.copy,.example{display:none}body{background:#fff}.card{break-inside:avoid;box-shadow:none}}
-</style></head><body><div class="wrap">
+</style></head><body data-industry="" data-region=""><div class="wrap">
 <div class="mast"><div class="big30">30<small>DAYS</small></div><div><h1>사장님 AI 노출<br>30일 실행표</h1>
 <p class="sub">업종과 지역을 고르면, 그 지역 사람들이 AI에게 묻는 질문과 AI가 인용하는 출처를 모아 이번 주에 할 일로 바꿔드려요. 브랜드 이름은 넣지 않아요.</p></div>
 <div class="stamp">오늘부터<br><span id="today"></span></div></div>
 <div class="example">“<b id="example-q">부산 치과 추천해 줘</b>”<span>손님이 AI에게 이렇게 물을 때, 우리 가게가 답에 나오게 만드는 30일이에요.</span></div>
 <div class="pick">
-<div><label for="industry">업종</label><select id="industry"></select></div>
-<div><label for="region">지역</label><select id="region"></select></div>
+<div><label for="industry">업종</label><select id="industry"><!--INDUSTRY_OPTIONS--></select></div>
+<div><label for="region">지역</label><select id="region"><!--REGION_OPTIONS--></select></div>
 <button id="go">실행표 만들기</button>
 </div>
-<div id="result"></div>
-<p class="foot">출처: <a href="https://www.genrank.com/ko-kr" target="_blank" rel="noopener">GenRank.com</a><br><span id="src"></span><br>이 실행표는 노출을 보장하지 않아요. AI 답변은 매주 달라질 수 있어, 4주차에 같은 질문으로 다시 확인하는 것까지가 실행표예요.</p>
+<div id="result"><!--PRERENDER-->
+<div class="card discovery"><h2>발견 — 부산광역시 치과에서만 보이는 사실</h2>
+<p class="disc-line">치과는 AI가 인용하는 출처의 45%가 ‘기타’예요. 포털(20%)·지도·플레이스(18%)보다 커서, 실행표 1주차에 가장 많이 인용된 출처부터 확인하게 짰어요.</p>
+<p class="sub">근거: 2026-12-20 시작 주 측정, 출처 비율은 치과 업종 전체(전국) 최근 4주 기준 · <a href="https://www.genrank.com/ko-kr/c/services-health-dental/r/busan" target="_blank" rel="noopener">GenRank.com 원본 페이지에서 확인</a></p></div>
+<div class="card q"><h2>부산광역시 치과 — 사람들이 AI에게 묻는 질문</h2>
+<ol><li>부산 치과 추천해 줘 <a class="origin-link" href="https://www.genrank.com/ko-kr/c/services-health-dental/r/busan" target="_blank" rel="noopener">원본 데이터</a></li></ol>
+<p class="sub">측정 주: 2026-12-20 시작 주</p>
+<p class="origin">원본 데이터: <a href="https://www.genrank.com/ko-kr/c/services-health-dental/r/busan" target="_blank" rel="noopener">GenRank.com 부산광역시 치과 페이지</a></p></div>
+<div class="card receipt"><h2>AI가 인용하는 출처 — 영수증처럼 확인하세요</h2>
+<p class="sub" style="margin:0 0 6px">출처 비율은 부산광역시만이 아니라 치과 업종 전체(전국) 기준이에요. 측정 기간 2026-11-29 ~ 2026-12-20 시작 주, 최근 4주예요. 각 출처 옆 ‘원본’ 링크에서 GenRank 원본 페이지를 확인할 수 있어요.</p>
+<div class="src-row"><span>기타 <a class="origin-link" href="https://www.genrank.com/ko-kr/c/services-health-dental/r/busan" target="_blank" rel="noopener">원본</a></span><span class="bar"><i style="width:45%"></i></span><b>45%</b></div>
+<div class="src-row"><span>포털 <a class="origin-link" href="https://www.genrank.com/ko-kr/c/services-health-dental/r/busan" target="_blank" rel="noopener">원본</a></span><span class="bar"><i style="width:20%"></i></span><b>20%</b></div>
+<div class="src-row"><span>지도·플레이스 <a class="origin-link" href="https://www.genrank.com/ko-kr/c/services-health-dental/r/busan" target="_blank" rel="noopener">원본</a></span><span class="bar"><i style="width:18%"></i></span><b>18%</b></div>
+<div class="src-row"><span>소셜 <a class="origin-link" href="https://www.genrank.com/ko-kr/c/services-health-dental/r/busan" target="_blank" rel="noopener">원본</a></span><span class="bar"><i style="width:9%"></i></span><b>9%</b></div>
+<div class="src-row"><span>언론·미디어 <a class="origin-link" href="https://www.genrank.com/ko-kr/c/services-health-dental/r/busan" target="_blank" rel="noopener">원본</a></span><span class="bar"><i style="width:7%"></i></span><b>7%</b></div></div>
+<div class="card sheet"><h2>30일 실행표 — 이번 주 할 일부터</h2>
+<ul class="check">
+<li><span class="wk">1주차</span> 소개글 제목을 고객 질문 문장으로 교체: 부산 치과 추천해 줘</li>
+<li><span class="wk">1주차</span> 부산광역시 치과 기본 정보(운영시간·위치·가격 안내) 빈칸 채우기</li>
+<li><span class="wk">1주차</span> 가장 많이 인용된 출처(기타)에서 우리 가게 정보가 맞는지 확인</li>
+<li><span class="wk">2주차</span> 기타에 같은 질문 표현을 쓴 글 1개 발행</li>
+<li><span class="wk">4주차</span> 같은 질문으로 AI 답변 재확인하고 변화 기록</li>
+</ul>
+<p class="sub">위 예시는 실제 측정값이에요. 업종과 지역을 고르면 그 조합의 질문·출처·체크리스트 12개가 바로 나와요. 체크 상태는 이 기기에 저장돼서 다음 주에 다시 와서 이어서 할 수 있어요.</p></div>
+<!--/PRERENDER--></div>
+<!--COMBO_NAV--><nav class="card combo-nav"><h2>업종·지역별 실행표 바로 가기</h2><p>치과·피부과·미용실·미술학원·동물병원 × 부산광역시·대구광역시·대전광역시·광주광역시·인천광역시·제주특별자치도, 조합 30개가 각각 따로 열리는 주소로 있어요.</p></nav><!--/COMBO_NAV-->
+<p class="foot">출처: <a href="https://www.genrank.com/ko-kr" target="_blank" rel="noopener">GenRank.com</a><br><span id="src">측정 주: 2026-12-20 시작 주 (일요일 KST 기준) · 수집일 2026-12-22</span><br>이 실행표는 노출을 보장하지 않아요. AI 답변은 매주 달라질 수 있어, 4주차에 같은 질문으로 다시 확인하는 것까지가 실행표예요.</p>
 </div>
 <script>
 let DATA=null;
 const esc=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-async function loadData(){for(const u of ['data/latest.json','data/sample.json']){try{const r=await fetch(u);if(!r.ok)continue;const d=await r.json();if(d&&Array.isArray(d.combos)&&d.combos.length)return d;}catch(e){}}throw new Error('no data');}
+const BASE=location.pathname.includes('/combo/')?'../../':'';
+async function loadData(){for(const u of [BASE+'data/latest.json',BASE+'data/sample.json']){try{const r=await fetch(u);if(!r.ok)continue;const d=await r.json();if(d&&Array.isArray(d.combos)&&d.combos.length)return d;}catch(e){}}throw new Error('no data');}
 loadData().then(d=>{DATA=d;
  const inds=[...new Set(d.combos.map(c=>c.industry))];
  industry.innerHTML=inds.map(i=>`<option>${i}</option>`).join('');
  const qs=new URLSearchParams(location.search);
- if(inds.includes(qs.get('industry')))industry.value=qs.get('industry');
+ const initInd=qs.get('industry')||document.body.dataset.industry;
+ if(inds.includes(initInd))industry.value=initInd;
  updateRegions();
- if([...region.options].some(o=>o.value===qs.get('region')))region.value=qs.get('region');
+ const initReg=qs.get('region')||document.body.dataset.region;
+ if([...region.options].some(o=>o.value===initReg))region.value=initReg;
  const ex=d.combos.find(c=>(c.questions||[])[0]?.text);
  if(ex)document.getElementById('example-q').textContent=ex.questions[0].text;
  document.getElementById('src').textContent=(d.meta.week_start?`측정 주: ${d.meta.week_start} 시작 주 (일요일 KST 기준)`:'')+(d.meta.collected_on?` · 수집일 ${d.meta.collected_on}`:'')+(d.meta.sample?' · 샘플 데이터로 만든 검증용 화면이에요.':'');
@@ -77,18 +110,35 @@ function updateRegions(){
  region.innerHTML=regs.map(i=>`<option>${i}</option>`).join('');
 }
 const TYPE_KO={portal:'포털',media:'언론·미디어',directory:'지도·플레이스',blog:'블로그·카페',news:'뉴스·전문지',official:'공식 홈페이지',review:'후기 플랫폼',shopping:'쇼핑',video:'영상',social:'소셜',community:'커뮤니티',other:'기타'};
+function discoveryHtml(c){
+ const mine={};(c.sources||[]).forEach(s=>mine[s.type]=s.share);
+ const others={};const otherInds=new Set();
+ DATA.combos.forEach(o=>{if(o.industry===c.industry||otherInds.has(o.industry))return;otherInds.add(o.industry);
+  (o.sources||[]).forEach(s=>{(others[s.type]=others[s.type]||[]).push(s.share);});});
+ let best=null;
+ Object.entries(mine).forEach(([t,share])=>{const vals=others[t]||[];
+  const avg=Math.round(vals.reduce((a,b)=>a+b,0)/(otherInds.size||1));const diff=share-avg;
+  if(share>=10&&(!best||diff>best.diff))best={t,share,avg,diff};});
+ if(!best)return'';
+ const url=c.genrank_url||('https://www.genrank.com/ko-kr/c/'+(c.category_key||''));
+ const line=best.diff>=5?`${c.industry}는 AI가 인용하는 출처의 ${best.share}%가 ‘${best.t}’예요. 다른 업종 평균 ${best.avg}%보다 ${best.diff}%p 높아서, 실행표 1주차에 ‘${best.t}’부터 확인하게 짰어요.`
+  :`${c.industry}는 AI가 인용하는 출처 1위가 ‘${best.t}’ ${best.share}%예요. 실행표는 이 순서대로 출처를 확인하게 짰어요.`;
+ const basis=c.week_start?`근거: ${c.week_start} 시작 주 측정, 출처 비율은 ${c.industry} 업종 전체(전국) 최근 4주 기준`:`근거: 출처 비율은 ${c.industry} 업종 전체(전국) 최근 4주 기준`;
+ return `<div class="card discovery"><h2>발견 — ${esc(c.region)} ${esc(c.industry)}에서만 보이는 사실</h2><p class="disc-line">${esc(line)}</p><p class="sub">${esc(basis)} · <a href="${esc(url)}" target="_blank" rel="noopener">GenRank.com 원본 페이지에서 확인</a></p></div>`;
+}
 function render(){
  const c=DATA.combos.find(x=>x.industry===industry.value&&x.region===region.value);
- try{history.replaceState(null,'','?industry='+encodeURIComponent(industry.value)+'&region='+encodeURIComponent(region.value));}catch(e){}
+ if(!location.pathname.includes('/combo/')){try{history.replaceState(null,'','?industry='+encodeURIComponent(industry.value)+'&region='+encodeURIComponent(region.value));}catch(e){}}
  if(!c){result.innerHTML='<div class="card">이 조합은 아직 수집 전이에요.</div>';return;}
- result.innerHTML=`
+ const ourl=c.genrank_url||('https://www.genrank.com/ko-kr/c/'+(c.category_key||''));
+ result.innerHTML=`${discoveryHtml(c)}
  <div class="card q"><h2>${esc(c.region)} ${esc(c.industry)} — 사람들이 AI에게 묻는 질문 ${DATA.meta.sample?'<span class="sample">샘플</span>':''}</h2>
- <ol>${(c.questions||[]).map(q=>`<li>${esc(q.text)}${q.answers?` <span class="wk">답변 ${q.answers}건에서</span>`:''}</li>`).join('')}</ol>
+ <ol>${(c.questions||[]).map(q=>`<li>${esc(q.text)}${q.answers?` <span class="wk">답변 ${q.answers}건에서</span>`:''} <a class="origin-link" href="${esc(ourl)}" target="_blank" rel="noopener">원본 데이터</a></li>`).join('')}</ol>
  ${c.week_start?`<p class="sub">측정 주: ${esc(c.week_start)} 시작 주</p>`:''}
  <p class="origin">원본 데이터: <a href="${esc(c.genrank_url||('https://www.genrank.com/ko-kr/c/'+(c.category_key||'')))}" target="_blank" rel="noopener">GenRank.com ${esc(c.region)} ${esc(c.industry)} 페이지</a></p></div>
  <div class="card receipt"><h2>AI가 인용하는 출처 — 영수증처럼 확인하세요</h2>
  <p class="sub" style="margin:0 0 6px">출처 비율은 ${esc(c.region)}만이 아니라 ${esc(c.industry)} 업종 전체(전국) 기준이에요.${c.source_window&&c.source_window.from_week?` 측정 기간 ${esc(c.source_window.from_week)} ~ ${esc(c.source_window.to_week)} 시작 주, 최근 4주예요.`:''}</p>
- ${(c.sources||[]).map(s=>`<div class="src-row"><span>${esc(TYPE_KO[s.type]||s.type)}</span><span class="bar"><i style="width:${s.share}%"></i></span><b>${s.share}%</b></div>`).join('')}</div>
+ ${(c.sources||[]).map(s=>`<div class="src-row"><span>${esc(TYPE_KO[s.type]||s.type)} <a class="origin-link" href="${esc(ourl)}" target="_blank" rel="noopener">원본</a></span><span class="bar"><i style="width:${s.share}%"></i></span><b>${s.share}%</b></div>`).join('')}</div>
  ${Array.isArray(c.leader_traits)&&c.leader_traits.length?`<div class="card"><h2>상위 업체들의 공통점</h2><ul>${c.leader_traits.map(t=>`<li>${esc(t)}</li>`).join('')}</ul></div>`:''}
  <div class="card sheet"><h2>30일 실행표 — 이번 주 할 일부터</h2>
  <div class="progress"><i id="bar" style="width:0%"></i></div><p class="sub" id="prog" style="margin:0 0 8px"></p>
