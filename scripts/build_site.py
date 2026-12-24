@@ -74,6 +74,16 @@ def discovery(c, combos):
             f'GenRank.com 원본 페이지에서 확인</a></p></div>')
 
 
+def draft_text(c):
+    q = ((c.get("questions") or [{}])[0].get("text")) or ""
+    top = (c.get("sources") or [{}])[0]
+    title = (c.get("title_templates") or [f"{c.get('region')} {c.get('industry')} 안내"])[0]
+    return (f"[제목] {title}\n\n손님이 AI에게 “{q}”라고 물을 때 닿는 글입니다.\n\n"
+            f"- 위치·운영시간: (채워 주세요)\n- 가격 안내: (숫자로 채워 주세요)\n"
+            f"- 우리 가게가 다른 점 한 줄: (채워 주세요)\n\n"
+            f"이 글은 AI가 가장 많이 인용하는 출처 ‘{top.get('type','')}’({top.get('share','')}%)에 맞춰 쓴 소개글이에요. 출처: GenRank.com")
+
+
 def result_html(c, data):
     sample = bool((data.get("meta") or {}).get("sample"))
     url = origin_url(c)
@@ -116,6 +126,12 @@ def result_html(c, data):
  <div class="progress"><i id="bar" style="width:0%"></i></div><p class="sub" id="prog" style="margin:0 0 8px"></p>
  <ul class="check">{checks}</ul>
  <button class="share" onclick="shareCard()">결과 카드 공유하기</button><button class="ghost" onclick="window.print()">인쇄·PDF 저장</button></div>
+ <div class="card"><h2>바로 이어서 할 일 — 소개글 초안 만들기</h2>
+ <p class="sub">결과를 보고 끝내지 않게, 질문·출처 1위·제목을 묶어 복사할 수 있는 초안으로 바꿔드려요. 가게 이름과 가격만 채우면 돼요.</p>
+ <div class="draft" id="draft">{esc(draft_text(c))}</div>
+ <button class="share" onclick="copyText(document.getElementById('draft').textContent)">초안 복사하기</button>
+ <button class="ghost" onclick="saveReturn()">다음 측정일에 다시 오기 예약</button>
+ <p class="sub" id="return-note">재방문 이유: 측정 주는 매주 바뀌고 AI 답변도 달라져요. 체크 진행은 이 기기에 저장되니, 다음 측정일에 와서 이어서 확인하세요.</p></div>
  <div class="card"><h2>소개글 제목 템플릿</h2><ul>{titles}</ul></div>"""
 
 

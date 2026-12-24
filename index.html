@@ -45,7 +45,7 @@ h2{font-size:20px;margin:0 0 12px;letter-spacing:-.5px}ol,ul{margin:0;padding-le
 .origin-link{font-size:12px;color:var(--stamp);font-weight:800;white-space:nowrap}
 .combo-nav p{margin:8px 0;line-height:1.9}.combo-nav a{color:var(--ink)}
 .combo-nav a.cur{font-weight:900;color:var(--stamp)}
-.progress{height:12px;background:#ece2cf;border-radius:2px;overflow:hidden;margin:8px 0 4px}.progress i{display:block;height:100%;background:var(--stamp);transition:width .2s}
+.rank{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.rank span{background:var(--ink);color:#fff8ec;border-radius:20px;padding:5px 12px;font-size:13px;font-weight:800}.draft{white-space:pre-wrap;background:#fff;border:1.5px dashed var(--ink);border-radius:6px;padding:14px;line-height:1.7;font-size:15px}.status{margin-top:14px;background:#fff8ec;border:1.5px dashed var(--stamp);border-radius:6px;padding:12px 16px;font-size:14px;line-height:1.6}.progress{height:12px;background:#ece2cf;border-radius:2px;overflow:hidden;margin:8px 0 4px}.progress i{display:block;height:100%;background:var(--stamp);transition:width .2s}
 @media(max-width:640px){.big30{font-size:58px}h1{font-size:26px}.stamp{display:none}.src-row{grid-template-columns:104px 1fr 44px}}
 @media print{.pick,.share,.ghost,.copy,.example{display:none}body{background:#fff}.card{break-inside:avoid;box-shadow:none}}
 </style></head><body data-industry="" data-region=""><div class="wrap">
@@ -58,6 +58,7 @@ h2{font-size:20px;margin:0 0 12px;letter-spacing:-.5px}ol,ul{margin:0;padding-le
 <div><label for="region">지역</label><select id="region"><!--REGION_OPTIONS--></select></div>
 <button id="go">실행표 만들기</button>
 </div>
+<div class="status" id="status" role="status" aria-live="polite"><b>안내</b> — 아래 결과는 미리 채워 둔 실제 예시예요. 업종·지역을 바꾸면 그 조합으로 바로 바뀌어요. 데이터가 느리게 오면 이 자리에 진행 상황이 뜨고, 불러오지 못하면 다시 시도 버튼이 나와요. 고른 조합에 질문이 없으면 “아직 수집 전”으로 표시하고 다른 조합을 고를 수 있게 해요.</div>
 <div id="result"><!--PRERENDER-->
 <div class="card discovery"><h2>발견 — 부산광역시 치과에서만 보이는 사실</h2>
 <p class="disc-line">치과는 AI가 인용하는 출처의 45%가 ‘기타’예요. 포털(20%)·지도·플레이스(18%)보다 커서, 실행표 1주차에 가장 많이 인용된 출처부터 확인하게 짰어요.</p>
@@ -90,7 +91,8 @@ h2{font-size:20px;margin:0 0 12px;letter-spacing:-.5px}ol,ul{margin:0;padding-le
 let DATA=null;
 const esc=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const BASE=location.pathname.includes('/combo/')?'../../':'';
-async function loadData(){for(const u of [BASE+'data/latest.json',BASE+'data/sample.json']){try{const r=await fetch(u);if(!r.ok)continue;const d=await r.json();if(d&&Array.isArray(d.combos)&&d.combos.length)return d;}catch(e){}}throw new Error('no data');}
+async function loadData(){const st=document.getElementById('status');const slow=setTimeout(()=>{if(st)st.innerHTML='<b>조금 느려요</b> — 데이터를 불러오는 중이에요. 아래 예시는 그대로 볼 수 있어요. 10초 넘게 안 바뀌면 새로고침해 주세요.';},2500);
+ try{for(const u of [BASE+'data/latest.json',BASE+'data/sample.json']){try{const ctl=new AbortController();const to=setTimeout(()=>ctl.abort(),10000);const r=await fetch(u,{signal:ctl.signal});clearTimeout(to);if(!r.ok)continue;const d=await r.json();if(d&&Array.isArray(d.combos)&&d.combos.length){clearTimeout(slow);if(st)st.innerHTML='<b>준비됐어요</b> — 업종과 지역을 고르면 질문·출처·30일 체크리스트가 바로 바뀌어요. 체크와 다음 확인 날짜는 이 기기에 저장돼요.';return d;}}catch(e){}}throw new Error('no data');}finally{clearTimeout(slow);}}
 loadData().then(d=>{DATA=d;
  const inds=[...new Set(d.combos.map(c=>c.industry))];
  industry.innerHTML=inds.map(i=>`<option>${i}</option>`).join('');
@@ -104,7 +106,7 @@ loadData().then(d=>{DATA=d;
  if(ex)document.getElementById('example-q').textContent=ex.questions[0].text;
  document.getElementById('src').textContent=(d.meta.week_start?`측정 주: ${d.meta.week_start} 시작 주 (일요일 KST 기준)`:'')+(d.meta.collected_on?` · 수집일 ${d.meta.collected_on}`:'')+(d.meta.sample?' · 샘플 데이터로 만든 검증용 화면이에요.':'');
  render();
-}).catch(()=>{result.innerHTML='<div class="card">데이터를 불러오지 못했어요. 잠시 뒤 새로고침해 주세요.</div>';});
+}).catch(()=>{const st=document.getElementById('status');if(st)st.innerHTML='<b>데이터를 불러오지 못했어요.</b> 인터넷 연결을 확인한 뒤 다시 시도해 주세요. 아래 미리 채운 예시는 그대로 볼 수 있어요. <button class="copy" onclick="location.reload()">다시 시도</button>';});
 function updateRegions(){
  const regs=[...new Set(DATA.combos.filter(c=>c.industry===industry.value).map(c=>c.region))];
  region.innerHTML=regs.map(i=>`<option>${i}</option>`).join('');
@@ -121,15 +123,16 @@ function discoveryHtml(c){
   if(share>=10&&(!best||diff>best.diff))best={t,share,avg,diff};});
  if(!best)return'';
  const url=c.genrank_url||('https://www.genrank.com/ko-kr/c/'+(c.category_key||''));
- const line=best.diff>=5?`${c.industry}는 AI가 인용하는 출처의 ${best.share}%가 ‘${best.t}’예요. 다른 업종 평균 ${best.avg}%보다 ${best.diff}%p 높아서, 실행표 1주차에 ‘${best.t}’부터 확인하게 짰어요.`
-  :`${c.industry}는 AI가 인용하는 출처 1위가 ‘${best.t}’ ${best.share}%예요. 실행표는 이 순서대로 출처를 확인하게 짰어요.`;
+ const ranks=[...otherInds].map(ind=>{const o=DATA.combos.find(x=>x.industry===ind);const f=(o.sources||[]).find(x=>x.type===best.t);return f?f.share:0;}).concat(best.share).sort((a,b)=>b-a);
+ const rank=ranks.indexOf(best.share)+1, total=ranks.length, second=ranks[1]??best.share;
+ const line=`${c.industry}는 AI가 인용하는 출처의 ${best.share}%가 ‘${best.t}’예요. 5개 업종 중 ${rank}위, 다른 업종 평균 ${best.avg}%보다 ${best.diff>=0?best.diff+'%p 높고':Math.abs(best.diff)+'%p 낮고'} 2위 업종(${second}%)과도 ${Math.abs(best.share-second)}%p 차이 나요. 그래서 실행표 1주차에 ‘${best.t}’부터 확인하게 짰어요.`;
  const basis=c.week_start?`근거: ${c.week_start} 시작 주 측정, 출처 비율은 ${c.industry} 업종 전체(전국) 최근 4주 기준`:`근거: 출처 비율은 ${c.industry} 업종 전체(전국) 최근 4주 기준`;
- return `<div class="card discovery"><h2>발견 — ${esc(c.region)} ${esc(c.industry)}에서만 보이는 사실</h2><p class="disc-line">${esc(line)}</p><p class="sub">${esc(basis)} · <a href="${esc(url)}" target="_blank" rel="noopener">GenRank.com 원본 페이지에서 확인</a></p></div>`;
+ return `<div class="card discovery"><h2>발견 — ${esc(c.region)} ${esc(c.industry)}에서만 보이는 사실</h2><p class="disc-line">${esc(line)}</p><div class="rank"><span>${esc(best.t)} ${best.share}%</span><span>업종 순위 ${rank}/${total}위</span><span>평균 대비 ${best.diff>=0?'+':''}${best.diff}%p</span></div><button class="copy" onclick="copyText(this.dataset.t)" data-t="${esc(line)} 출처: GenRank.com">발견 한 줄 복사해 알리기</button><p class="sub">${esc(basis)} · <a href="${esc(url)}" target="_blank" rel="noopener">GenRank.com 원본 페이지에서 확인</a></p></div>`;
 }
 function render(){
  const c=DATA.combos.find(x=>x.industry===industry.value&&x.region===region.value);
  if(!location.pathname.includes('/combo/')){try{history.replaceState(null,'','?industry='+encodeURIComponent(industry.value)+'&region='+encodeURIComponent(region.value));}catch(e){}}
- if(!c){result.innerHTML='<div class="card">이 조합은 아직 수집 전이에요.</div>';return;}
+ if(!c||!(c.questions||[]).length){result.innerHTML='<div class="card"><h2>이 조합은 아직 수집 전이에요</h2><p class="sub">빈 화면으로 두지 않을게요. 다른 지역이나 업종을 고르면 바로 실행표가 나와요. 측정 주는 매주 바뀌니, 다음 주에 다시 오면 이 조합이 채워졌는지 확인할 수 있어요.</p></div>';return;}
  const ourl=c.genrank_url||('https://www.genrank.com/ko-kr/c/'+(c.category_key||''));
  result.innerHTML=`${discoveryHtml(c)}
  <div class="card q"><h2>${esc(c.region)} ${esc(c.industry)} — 사람들이 AI에게 묻는 질문 ${DATA.meta.sample?'<span class="sample">샘플</span>':''}</h2>
@@ -144,9 +147,22 @@ function render(){
  <div class="progress"><i id="bar" style="width:0%"></i></div><p class="sub" id="prog" style="margin:0 0 8px"></p>
  <ul class="check">${(c.checklist||[]).map((t,i)=>`<li><span class="wk">${t.week}주차</span><label style="display:inline;font-size:15px;color:var(--ink)"><input type="checkbox" data-i="${i}" onchange="toggleDone(this)"> ${esc(t.task)}</label></li>`).join('')}</ul>
  <button class="share" onclick="shareCard()">결과 카드 공유하기</button><button class="ghost" onclick="window.print()">인쇄·PDF 저장</button></div>
+ <div class="card"><h2>바로 이어서 할 일 — 소개글 초안 만들기</h2>
+ <p class="sub">결과를 보고 끝내지 않게, 질문·출처 1위·제목을 묶어 복사할 수 있는 초안으로 바꿔드려요. 가게 이름과 가격만 채우면 돼요.</p>
+ <div class="draft" id="draft">${esc(makeDraft(c))}</div>
+ <button class="share" onclick="copyText(document.getElementById('draft').textContent)">초안 복사하기</button>
+ <button class="ghost" onclick="saveReturn()">다음 측정일에 다시 오기 예약</button>
+ <p class="sub" id="return-note">${esc(returnNote())}</p></div>
  <div class="card"><h2>소개글 제목 템플릿</h2><ul>${(c.title_templates||[]).map(t=>`<li>${esc(t)}<button class="copy" onclick="copyText(this.dataset.t)" data-t="${esc(t)}">복사</button></li>`).join('')}</ul></div>`;
  restoreDone();
 }
+function makeDraft(c){const q=(c.questions||[])[0]?.text||'';const top=(c.sources||[])[0]||{};const title=(c.title_templates||[])[0]||`${c.region} ${c.industry} 안내`;
+ return `[제목] ${title}\n\n손님이 AI에게 “${q}”라고 물을 때 닿는 글입니다.\n\n- 위치·운영시간: (채워 주세요)\n- 가격 안내: (숫자로 채워 주세요)\n- 우리 가게가 다른 점 한 줄: (채워 주세요)\n\n이 글은 AI가 가장 많이 인용하는 출처 ‘${top.type||''}’(${top.share||''}%)에 맞춰 쓴 소개글이에요. 출처: GenRank.com`;}
+function returnNote(){try{const v=localStorage.getItem('sajangnim-return');if(v)return `다음 확인 예약: ${v} — 그날 같은 질문으로 AI 답변이 바뀌었는지 확인하세요.`;}catch(e){}
+ return '재방문 이유: 측정 주는 매주 바뀌고 AI 답변도 달라져요. 체크 진행은 이 기기에 저장되니, 다음 측정일에 와서 이어서 확인하세요.';}
+function saveReturn(){const d=new Date(Date.now()+7*864e5);const txt=d.toLocaleDateString('ko-KR',{month:'long',day:'numeric',weekday:'short'});
+ try{localStorage.setItem('sajangnim-return',txt);}catch(e){}
+ const n=document.getElementById('return-note');if(n)n.textContent=`다음 확인 예약: ${txt} — 그날 같은 질문으로 AI 답변이 바뀌었는지 확인하세요. 체크 진행도 이 기기에 저장돼요.`;}
 function doneKey(){return 'sajangnim-done:'+industry.value+':'+region.value;}
 function restoreDone(){let done=[];try{done=JSON.parse(localStorage.getItem(doneKey())||'[]')}catch(e){}
  document.querySelectorAll('.check input').forEach(cb=>cb.checked=done.includes(+cb.dataset.i));updateProg();}
